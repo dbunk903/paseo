@@ -1,5 +1,17 @@
 # Verification output
 
+Commands (run from repository root unless otherwise noted):
+
+```sh
+npm run typecheck
+npm run lint
+npm run format
+# packages/app:
+npx vitest run src/keyboard/keyboard-shortcuts.test.ts src/keyboard/route-shortcut.test.ts src/hooks/use-settings/storage.test.ts src/command-center/workspace-shortcuts.test.ts
+# packages/desktop:
+E2E_RECORD_VIDEO=1 npm run test:e2e:renderer -- keyboard-shortcut-unassign.spec.ts --grep "Rename and editable|settings-bound|Opt-in pane"
+```
+
 ## unit
 
 ```text
