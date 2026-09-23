@@ -14,3 +14,9 @@ The bridge fixture does not implement daemon lifecycle status, so recordings may
 
 ![Workspace rename setting](shortcut-settings.png)
 ![Current tab rename and pane focus toggle](tab-shortcut-settings.png)
+
+## Ctrl+number tab navigation
+
+[Recording](tab-number-shortcut.webm): rebind Jump to tab by pressing Ctrl+1; UI shows Ctrl+1–9; Ctrl+1 and Ctrl+2 select distinct tabs before and after reload. The renderer fixture uses macOS shortcuts.
+
+![Tab number shortcut](tab-number-shortcut.png)

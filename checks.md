@@ -112,3 +112,28 @@ Finished in 591ms on 4562 files using 18 threads.
   ✓  4 [desktop] › e2e/keyboard-shortcut-unassign.spec.ts:280:7 › Opt-in pane focus from text fields › the toggle enables pane navigation from the composer (3.5s)
   4 passed (25.7s)
 ```
+
+## Ctrl+number tab navigation follow-up
+
+Targeted command: `npx vitest run src/keyboard/keyboard-shortcuts.test.ts src/keyboard/shortcut-string.test.ts --bail=1` (packages/app).
+
+```text
+RUN  v4.1.7 <checkout>/packages/app
+
+
+ Test Files  2 passed (2)
+      Tests  152 passed (152)
+   Start at  13:34:51
+   Duration  127ms (transform 65ms, setup 35ms, import 62ms, tests 15ms, environment 0ms)
+```
+
+After extracting E2E intent helpers and using the existing withWorkspace cleanup fixture, reran five flows with `E2E_RECORD_VIDEO=1 npm run test:e2e:renderer -- keyboard-shortcut-unassign.spec.ts --grep "Rename and editable|settings-bound|the toggle enables|rebinding Jump to tab"` (packages/desktop):
+
+```text
+  ✓  1 [desktop] › e2e/keyboard-shortcut-unassign.spec.ts:323:7 › Rename and editable shortcut preferences › shows rename choices and persists the text-field toggle (9.5s)
+  ✓  2 [desktop] › e2e/keyboard-shortcut-unassign.spec.ts:337:5 › settings-bound workspace rename persists after reload (6.1s)
+  ✓  3 [desktop] › e2e/keyboard-shortcut-unassign.spec.ts:349:5 › settings-bound current tab rename updates the focused terminal (4.3s)
+  ✓  4 [desktop] › e2e/keyboard-shortcut-unassign.spec.ts:365:5 › the toggle enables pane navigation from the composer (3.9s)
+  ✓  5 [desktop] › e2e/keyboard-shortcut-unassign.spec.ts:374:5 › rebinding Jump to tab to Ctrl+1 captures all tab numbers (6.2s)
+  5 passed (36.9s)
+```
